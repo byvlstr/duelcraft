@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import { buildWizard3 } from '../src/wizard3.js';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(800, 600); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color(0x203040);
+s.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2));
+const w = buildWizard3('ember', { weapon: 'wand' }); s.add(w.root);
+const cam = new THREE.PerspectiveCamera(30, 4 / 3, 0.1, 50); cam.position.set(0, 1.2, -2.2); cam.lookAt(0, 1.1, 0);
+const meshes = []; w.root.traverse(o => { if (o.isMesh) meshes.push(o); });
+window.list = () => meshes.map((m, i) => i + ':' + (m.material.name || m.material.type) + ':' + m.parent.name + ':' + m.geometry.attributes.position.count).join(' | ');
+window.show = (pred) => { meshes.forEach((m, i) => m.visible = pred(m, i)); r.render(s, cam); return 1; };
+window.ready = 1;

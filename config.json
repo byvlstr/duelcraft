@@ -1,0 +1,387 @@
+{
+  "_readme": "Clash of Wizards static config. Wizards are listed in 'wizards'; each loads its 3D model by file name from 'model' (.glb, .gltf, or glTF JSON saved as .gltf.json; this host only serves the .json form, a self-hosted copy can use .glb). Each wizard sets 'weapon' to 'wand' or 'staff' (casting pose) and lists up to 4 spell ids (slot 1-4) from 'spells'. Spell slot N maps to keyboard slot key N and gamepad button controls.gamepad.slots[N-1] (pressed while holding R2).",
+
+  "game": {
+    "maxHp": 100,
+    "moveSpeed": 5.6,
+    "castLock": 0.35
+  },
+
+  "dodge": {
+    "distance": 5.0,
+    "duration": 0.5,
+    "invulnerableFrom": 0.03,
+    "invulnerableTo": 0.42,
+    "cooldown": 0.05
+  },
+
+  "struggle": {
+    "_note": "Beam struggle (Priorem Incantato). Position 0.5 = middle. The wizard whose spell left the staff first starts with 'firstCastAdvantage'. Each press pushes basePush x random(pushRandomMin..pushRandomMax). After 'escalateAfter' seconds every push grows by 'escalatePerSecond' per second so a struggle always ends. The loser is hit by the winner's spell (its effect applies) and takes at least 'winDamage'.",
+    "clashDistance": 0.5,
+    "firstCastAdvantage": 0.12,
+    "basePush": 0.045,
+    "pushRandomMin": 0.55,
+    "pushRandomMax": 1.5,
+    "escalateAfter": 3,
+    "escalatePerSecond": 0.5,
+    "winAt": 0.95,
+    "graceTime": 0.4,
+    "winDamage": 10
+  },
+
+  "spells": {
+    "_note": "kind: 'bolt' (a travelling beam) or 'shield'. 'impact' picks the visual played where a bolt lands: 'burst' (default), 'firestorm', 'earthquake' or 'thunder'. 'trail' picks the particle trail: 'spark' (default), 'fire', 'dust' or 'electric'. 'effect' is optional: disarm {duration} = the target cannot cast; freeze {duration} = the target cannot move, roll or cast (stops Protecto); knockback {force, stagger, freeze} = pushed back, cannot move or cast for 'stagger' seconds (freeze: true also shows it as a freeze). 'kill': true defeats the target on hit. 'blockable': false means Protecto cannot stop it (only trees and walls do). 'hitMark': 'blood' leaves blood on the ground under a wizard it hits. 'sounds' (optional) picks sound events from the 'sounds' section: 'cast' (when launched; default 'cast'), 'impact' (extra sound where it lands, on top of the hit; \"\" = none). Protecto also has 'hold' (loop while held), 'block' and 'release'.",
+    "infernotus": {
+      "name": "Infernotus",
+      "sounds": { "cast": "infernotus", "impact": "" },
+      "kind": "bolt",
+      "description": "Red fire beam that bursts into a firestorm where it lands.",
+      "color": "#ff3a14",
+      "core": "#ffe2a0",
+      "damage": 5,
+      "speed": 48,
+      "cooldown": 0,
+      "length": 2.6,
+      "width": 0.12,
+      "blockable": true,
+      "trail": "fire",
+      "impact": "firestorm",
+      "effect": null
+    },
+    "exarmare": {
+      "name": "Exarmare",
+      "kind": "bolt",
+      "description": "Blue disarming beam: the target cannot cast for 2 seconds.",
+      "color": "#3d4bff",
+      "core": "#dde0ff",
+      "damage": 5,
+      "speed": 48,
+      "cooldown": 0,
+      "length": 2.4,
+      "width": 0.09,
+      "blockable": true,
+      "effect": { "type": "disarm", "duration": 2.0 }
+    },
+    "impellere": {
+      "name": "Impellere",
+      "kind": "bolt",
+      "description": "Blue beam that throws the target far back and staggers them.",
+      "color": "#2f7bff",
+      "core": "#dbe9ff",
+      "damage": 5,
+      "speed": 48,
+      "cooldown": 0,
+      "length": 2.4,
+      "width": 0.1,
+      "blockable": true,
+      "effect": { "type": "knockback", "force": 24, "stagger": 0.5 }
+    },
+    "lanthir": {
+      "name": "Lanthir",
+      "kind": "bolt",
+      "description": "Sky-blue beam that disarms: the target cannot cast for 2 seconds.",
+      "color": "#6cc4ff",
+      "core": "#ffffff",
+      "damage": 5,
+      "speed": 48,
+      "cooldown": 0,
+      "length": 2.4,
+      "width": 0.09,
+      "blockable": true,
+      "effect": { "type": "disarm", "duration": 2.0 }
+    },
+    "bregodru": {
+      "name": "Brego-Drû",
+      "sounds": { "impact": "bregoDru" },
+      "kind": "bolt",
+      "description": "Ochre-yellow beam that shakes the earth where it lands.",
+      "color": "#d9a12a",
+      "core": "#fff0c8",
+      "damage": 5,
+      "speed": 48,
+      "cooldown": 0,
+      "length": 2.6,
+      "width": 0.12,
+      "blockable": true,
+      "trail": "dust",
+      "impact": "earthquake",
+      "effect": null
+    },
+    "caladgur": {
+      "name": "Caladgur",
+      "sounds": { "impact": "caladgur" },
+      "kind": "bolt",
+      "description": "Yellow beam that calls down thunder where it lands.",
+      "color": "#ffd42e",
+      "core": "#fffbe0",
+      "damage": 5,
+      "speed": 48,
+      "cooldown": 0,
+      "length": 2.6,
+      "width": 0.1,
+      "blockable": true,
+      "trail": "electric",
+      "impact": "thunder",
+      "effect": null
+    },
+    "finisanima": {
+      "name": "Finis Anima",
+      "sounds": { "cast": "finisAnima" },
+      "kind": "bolt",
+      "description": "Green killing beam. Defeats the opponent on hit. Only trees and walls stop it.",
+      "color": "#3dff6a",
+      "core": "#e2ffe8",
+      "damage": 0,
+      "kill": true,
+      "speed": 48,
+      "cooldown": 15,
+      "length": 2.8,
+      "width": 0.1,
+      "blockable": false,
+      "effect": null
+    },
+    "ferrocorpus": {
+      "name": "Ferrocorpus",
+      "kind": "bolt",
+      "description": "Steel-blue beam that freezes the target in place: no moving, rolling or casting for 1.5 seconds.",
+      "color": "#2a5bd8",
+      "core": "#d6e2ff",
+      "damage": 5,
+      "speed": 48,
+      "cooldown": 0,
+      "length": 2.4,
+      "width": 0.1,
+      "blockable": true,
+      "effect": { "type": "freeze", "duration": 1.5 }
+    },
+    "fragoro": {
+      "name": "Fragoro",
+      "sounds": { "impact": "caladgur" },
+      "kind": "bolt",
+      "description": "Red beam that explodes into a firestorm where it lands.",
+      "color": "#d8261c",
+      "core": "#ffd2a0",
+      "damage": 5,
+      "speed": 48,
+      "cooldown": 0,
+      "length": 2.6,
+      "width": 0.12,
+      "blockable": true,
+      "trail": "fire",
+      "impact": "firestorm",
+      "effect": null
+    },
+    "stultifico": {
+      "name": "Stultifico",
+      "kind": "bolt",
+      "description": "Azure beam that throws the target back and freezes them: no moving, rolling or casting for 1.5 seconds.",
+      "color": "#38a6ff",
+      "core": "#e0f2ff",
+      "damage": 5,
+      "speed": 48,
+      "cooldown": 0,
+      "length": 2.4,
+      "width": 0.1,
+      "blockable": true,
+      "effect": { "type": "knockback", "force": 24, "stagger": 1.5, "freeze": true }
+    },
+    "sanguisecta": {
+      "name": "Sanguisecta",
+      "kind": "bolt",
+      "description": "Red cutting beam: a wizard it strikes bleeds onto the ground.",
+      "color": "#c0141c",
+      "core": "#ffc8c8",
+      "damage": 5,
+      "speed": 48,
+      "cooldown": 0,
+      "length": 2.4,
+      "width": 0.09,
+      "blockable": true,
+      "hitMark": "blood",
+      "effect": null
+    },
+    "protecto": {
+      "name": "Protecto",
+      "sounds": { "cast": "protectoRaise", "hold": "protectoHold", "block": "protectoBlock", "release": "protectoRelease" },
+      "kind": "shield",
+      "description": "Yellow-white bubble, held up to 3 seconds. It destroys every incoming spell except Finis Anima; each blocked spell still costs 1 HP.",
+      "color": "#fff1b0",
+      "maxHold": 3.0,
+      "chipDamage": 1,
+      "cooldown": 3.5,
+      "radius": 1.35
+    }
+  },
+
+  "wizards": [
+    {
+      "id": "ignatius",
+      "name": "Ignatius Emberhorn",
+      "model": "models/ignatius-emberhorn.gltf.json",
+      "height": 1.781,
+      "weapon": "wand",
+      "yawDegrees": 0,
+      "color": "#ff7a2a",
+      "emblem": "flame",
+      "spells": ["infernotus", "exarmare", "impellere", "protecto"]
+    },
+    {
+      "id": "halvard",
+      "name": "Halvard Rimecloak",
+      "model": "models/halvard-rimecloak.gltf.json",
+      "height": 2.083,
+      "weapon": "staff",
+      "yawDegrees": 0,
+      "color": "#6fd6ff",
+      "emblem": "snowflake",
+      "spells": ["lanthir", "bregodru", "caladgur", "protecto"]
+    },
+    {
+      "id": "corvin",
+      "name": "Corvin Ashgrey",
+      "model": "models/corvin-ashgrey.gltf.json",
+      "height": 1.771,
+      "weapon": "wand",
+      "yawDegrees": 0,
+      "color": "#b9bec6",
+      "emblem": "monocle",
+      "spells": ["finisanima", "infernotus", "impellere", "protecto"]
+    },
+    {
+      "id": "sylva",
+      "name": "Sylva Nightmoss",
+      "model": "models/sylva-nightmoss.gltf.json",
+      "height": 1.96,
+      "weapon": "wand",
+      "yawDegrees": 0,
+      "color": "#5fae84",
+      "emblem": "witchhat",
+      "spells": ["fragoro", "stultifico", "exarmare", "protecto"]
+    },
+    {
+      "id": "aldric",
+      "name": "Aldric Whitlowe",
+      "model": "models/aldric-whitlowe.gltf.json",
+      "height": 2.039,
+      "weapon": "staff",
+      "yawDegrees": 0,
+      "color": "#b48cff",
+      "emblem": "crystal",
+      "spells": ["lanthir", "bregodru", "caladgur", "protecto"]
+    },
+    {
+      "id": "selene",
+      "name": "Selene Darrow",
+      "model": "models/selene-darrow.gltf.json",
+      "height": 1.779,
+      "weapon": "wand",
+      "yawDegrees": 0,
+      "color": "#a06ad8",
+      "emblem": "pendant",
+      "spells": ["finisanima", "infernotus", "impellere", "protecto"]
+    },
+    {
+      "id": "mira",
+      "name": "Mira Hollowell",
+      "model": "models/mira-hollowell.gltf.json",
+      "height": 1.777,
+      "weapon": "wand",
+      "yawDegrees": 0,
+      "color": "#c98a52",
+      "emblem": "quill",
+      "spells": ["ferrocorpus", "fragoro", "stultifico", "protecto"]
+    },
+    {
+      "id": "rowan",
+      "name": "Rowan Ashby",
+      "model": "models/rowan-ashby.gltf.json",
+      "height": 1.778,
+      "weapon": "wand",
+      "yawDegrees": 0,
+      "color": "#b0343c",
+      "emblem": "scarf",
+      "spells": ["exarmare", "stultifico", "sanguisecta", "protecto"]
+    },
+    {
+      "id": "varek",
+      "name": "Varek Ironveil",
+      "model": "models/varek-ironveil.gltf.json",
+      "height": 2.039,
+      "weapon": "staff",
+      "yawDegrees": 0,
+      "color": "#9aa0a8",
+      "emblem": "helm",
+      "spells": ["lanthir", "bregodru", "caladgur", "protecto"]
+    }
+  ],
+
+  "controls": {
+    "_note": "Gamepad buttons use the standard mapping: 0=A/Cross, 1=B/Circle, 2=X/Square, 3=Y/Triangle, 7=R2, 9=Start/Options. Keyboard uses physical key codes, so it works on any layout (QWERTY, AZERTY, QWERTZ...).",
+    "gamepad": {
+      "castHold": 7,
+      "slots": [0, 2, 3, 1],
+      "dodge": 1,
+      "pause": 9
+    },
+    "keyboard": {
+      "p1": {
+        "up": ["KeyW"], "down": ["KeyS"], "left": ["KeyA"], "right": ["KeyD"],
+        "slots": [["Digit1"], ["Digit2"], ["Digit3"], ["Digit4"]],
+        "dodge": ["ShiftLeft"]
+      },
+      "p2": {
+        "up": ["ArrowUp"], "down": ["ArrowDown"], "left": ["ArrowLeft"], "right": ["ArrowRight"],
+        "slots": [["Digit7", "Numpad1"], ["Digit8", "Numpad2"], ["Digit9", "Numpad3"], ["Digit0", "Numpad4"]],
+        "dodge": ["ShiftRight", "Numpad0"]
+      }
+    }
+  },
+
+  "sounds": {
+    "_note": "Every sound in the game. Each event plays a file from 'folder' (mp3, or wav for loops) at 'volume' (1 = as the file is). To change a sound: put the new file in the sounds folder and change 'file'. 'file': null = the built-in generated sound. 'pitchVariation' changes the pitch a little at random on each play (0.06 = up to 6%). Loops must loop seamlessly; use wav (mp3 adds a small gap). Spells choose their events in spells -> <spell> -> sounds.",
+    "folder": "sounds/",
+    "masterVolume": 1.0,
+    "music": {
+      "_note": "Music streamed from 'folder'. 'menu' plays in every menu and fades out when a duel starts. 'volume' 0..1, 'fade' in seconds. 'file': null = no music.",
+      "folder": "music/",
+      "menu": { "file": "magic-escape-room.ogg", "volume": 0.45, "fade": 1.2, "_credit": "\"Magic Escape Room\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/" }
+    },
+    "events": {
+      "cast":            { "file": "cast.mp3",             "volume": 0.6,  "pitchVariation": 0.06, "_note": "every spell without its own cast sound" },
+      "hit":             { "file": "hit.mp3",              "volume": 0.85, "_note": "a spell striking a wizard" },
+      "infernotus":      { "file": "infernotus.mp3",       "volume": 0.75 },
+      "finisAnima":      { "file": "finis-anima.mp3",      "volume": 0.85 },
+      "bregoDru":        { "file": "brego-dru.mp3",        "volume": 0.9 },
+      "caladgur":        { "file": "caladgur.mp3",         "volume": 0.8 },
+      "protectoRaise":   { "file": "protecto-raise.mp3",   "volume": 0.6 },
+      "protectoHold":    { "file": "protecto-hold.wav",    "volume": 0.55, "loop": true },
+      "protectoBlock":   { "file": "protecto-block.mp3",   "volume": 0.8 },
+      "protectoRelease": { "file": "protecto-release.mp3", "volume": 0.6 },
+      "struggleStart":   { "file": "struggle-start.mp3",   "volume": 0.85, "_note": "Priorem Incantato: the beams lock" },
+      "struggleBeamA":   { "file": "struggle-beam-a.wav",  "volume": 0.55, "loop": true, "_note": "left / player 1 side of the wave" },
+      "struggleBeamB":   { "file": "struggle-beam-b.wav",  "volume": 0.55, "loop": true, "_note": "right / player 2 side of the wave" },
+      "struggleGrowl":   { "file": null,                   "volume": 1.0,  "_note": "generated low growl between the beams, rises with the tension" },
+      "struggleEnd":     { "file": "struggle-end.mp3",     "volume": 0.85 },
+      "strugglePress":   { "file": null,                   "volume": 1.0,  "_note": "tick on each button press during the struggle" },
+      "thud":            { "file": null,                   "volume": 1.0,  "_note": "a spell hitting a tree, wall or the ground" },
+      "kill":            { "file": null,                   "volume": 1.0,  "_note": "a wizard defeated by Finis Anima" },
+      "roll":            { "file": null,                   "volume": 1.0 },
+      "countdown":       { "file": null,                   "volume": 1.0 },
+      "countdownGo":     { "file": null,                   "volume": 1.0 },
+      "victory":         { "file": null,                   "volume": 1.0 },
+      "ambience":        { "file": null,                   "volume": 1.0,  "loop": true, "_note": "background; built-in = soft wind" }
+    }
+  },
+
+  "ai": [
+    { "name": "Apprentice", "react": 0.6, "dodge": 0.3, "roll": 0.15, "shield": 0.15, "lead": 0.1, "mash": 4.0, "extraCooldown": 0.5, "jitter": 0.9, "cover": 0.15, "killSpell": 0.15, "castDelay": 1.2 },
+    { "name": "Adept",      "react": 0.38, "dodge": 0.5, "roll": 0.3, "shield": 0.35, "lead": 0.4, "mash": 5.2, "extraCooldown": 0.25, "jitter": 0.45, "cover": 0.28, "killSpell": 0.3, "castDelay": 0.8 },
+    { "name": "Archmage",   "react": 0.22, "dodge": 0.7, "roll": 0.45, "shield": 0.55, "lead": 0.7, "mash": 6.5, "extraCooldown": 0.05, "jitter": 0.15, "cover": 0.4, "killSpell": 0.5, "castDelay": 0.4 }
+  ],
+
+  "maps": [
+    { "id": "random",    "name": "Random map",    "random": true },
+    { "id": "ring",      "name": "The Ring",      "builtin": true, "picture": "maps/ring.jpg" },
+    { "id": "courtyard", "name": "The Courtyard", "file": "maps/courtyard.json", "picture": "maps/courtyard.jpg" }
+  ]
+}
